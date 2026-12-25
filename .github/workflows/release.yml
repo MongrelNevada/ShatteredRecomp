@@ -1,0 +1,53 @@
+# Uploads the files of the waiting draft again at the release time, and publishes it.
+name: Release
+on:
+  schedule:                         # UTC; GitHub may start these late, so they start early and wait
+    - cron: "7 12 25 12 *"
+    - cron: "37 12 25 12 *"
+    - cron: "7 13 25 12 *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish now, without waiting (off: only test, the draft stays a draft)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v0.4.0
+      AT: "2026-12-25T13:30:00Z"    # 14:30 in Italy
+      EVENT: ${{ github.event_name }}
+      PUBLISH: ${{ inputs.publish }}
+    steps:
+      - name: Upload and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" != true ]; then
+            echo "$TAG is published already."; exit 0
+          fi
+          if [ "$EVENT" = schedule ] && [ "$(date -u +%Y)" != 2026 ]; then exit 0; fi
+          gh release download "$TAG" --dir files
+          cd files && sha256sum -c SHA256-*.txt
+          if [ "$EVENT" = schedule ]; then
+            left=$(( $(date -u -d "$AT" +%s) - $(date -u +%s) ))
+            echo "Seconds to wait: $left"
+            if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          fi
+          gh release upload "$TAG" --clobber ./*
+          [ "$(gh release view "$TAG" --json assets --jq '.assets | length')" = "$(ls | wc -l)" ]
+          if [ "$EVENT" = schedule ] || [ "$PUBLISH" = true ]; then
+            gh release edit "$TAG" --draft=false --prerelease --target main
+          else
+            echo "Test only: still a draft."
+          fi
+          date -u
+          gh release view "$TAG" --json isDraft,publishedAt,assets --jq '.isDraft,.publishedAt,(.assets[]|"\(.name) \(.createdAt)")'
