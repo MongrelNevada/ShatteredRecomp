@@ -18,7 +18,8 @@ and gamepad.
 
 ## What you get
 
-- 60 or 120 FPS, at your screen's resolution, ultrawide included
+- 60 or 120 FPS, at your screen's resolution, 16:10 and ultrawide included
+- Photo Mode and a field of view setting
 - DLSS (NVIDIA RTX cards) and FSR 3.1 (any card) upscaling
 - Mouse and keyboard, Xbox and PlayStation controllers, with matching button prompts and controls you can change
 - The Wii Remote's gestures (puzzles, doors, shaking off enemies, swimming) done with the mouse or the gamepad
@@ -36,7 +37,7 @@ and gamepad.
 
 ## Installing
 
-1. Download `ShatteredMemories-Setup-0.4.1.exe` and start it.
+1. Download `ShatteredMemories-Setup-0.4.2.exe` and start it.
 2. Choose a folder and your disc image. The setup checks that it is the right disc and copies the game's files from it. This
    takes a minute or two.
 3. Start the game from the Start menu or the desktop.
@@ -65,6 +66,7 @@ list of installed apps; it asks whether your saves should go too.
 | Look back in a chase | Mouse wheel click | RB | R1 |
 | Light a flare | Space | LB | L1 |
 | Pause | Esc | X | Square |
+| Photo Mode | P | D-pad down | D-pad down |
 
 Change any of them under **Options > Controls**. The same page in the pause menu shows what is set.
 
@@ -74,12 +76,18 @@ The game starts with 60 FPS and no upscaling, which suits most PCs. Under **Opti
 
 - **Frame Rate Cap:** 120 FPS, for faster screens and graphics cards
 - **Upscaling:** DLSS or FSR, for more speed. *Quality* is a good first choice.
+- **Field of View:** how much you see around Harry while playing, from 90% to 150%
 - **Soft Shadows** and **Ambient Occlusion:** turn them off if the game is too slow
 
 Under **Options > Controls**, **Stick Sensitivity** sets how fast the right stick moves the flashlight and the pointer.
 
 Settings, saves and logs are in `%LOCALAPPDATA%\ShatteredMemories`. With an empty file called `portable.txt` beside the game,
 they are kept in the game's own folder instead.
+
+## Photo Mode
+
+Press **P** or **down on the D-pad** while playing or in a cutscene. The game stops and you move the camera; the controls are shown
+on the screen. Pictures are saved in `Pictures\Shattered Memories`, or in `UserData\Photos` beside the game with `portable.txt`.
 
 ## Texture packs
 
@@ -109,7 +117,7 @@ PlayStation 2 version with the American disc.
 ## Source code and licence
 
 This page is for downloads and reports. The complete source code of each version is beside its download, as
-`ShatteredRecomp-0.4.1-source.zip`, under the [GPL-3.0](LICENSE), like
+`ShatteredRecomp-0.4.2-source.zip`, under the [GPL-3.0](LICENSE), like
 [WiiCompiled](https://github.com/patchzyy/Wiicompiled), which this port is built on. To build it yourself, see
 `projects\shsm\BUILD-WINDOWS.md` in that archive; you need your own disc for that too.
 
