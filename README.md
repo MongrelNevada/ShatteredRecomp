@@ -36,7 +36,7 @@ and gamepad.
 
 ## Installing
 
-1. Download `ShatteredMemories-Setup-0.4.0.exe` and start it.
+1. Download `ShatteredMemories-Setup-0.4.1.exe` and start it.
 2. Choose a folder and your disc image. The setup checks that it is the right disc and copies the game's files from it. This
    takes a minute or two.
 3. Start the game from the Start menu or the desktop.
@@ -76,8 +76,17 @@ The game starts with 60 FPS and no upscaling, which suits most PCs. Under **Opti
 - **Upscaling:** DLSS or FSR, for more speed. *Quality* is a good first choice.
 - **Soft Shadows** and **Ambient Occlusion:** turn them off if the game is too slow
 
+Under **Options > Controls**, **Stick Sensitivity** sets how fast the right stick moves the flashlight and the pointer.
+
 Settings, saves and logs are in `%LOCALAPPDATA%\ShatteredMemories`. With an empty file called `portable.txt` beside the game,
 they are kept in the game's own folder instead.
+
+## Texture packs
+
+Put the pack's files (PNG or DDS, folders are fine) in `%LOCALAPPDATA%\ShatteredMemories\texture_replacements` and start the
+game. With `portable.txt`, the folder is `UserData\texture_replacements` beside the game. To turn a pack off, take its files
+out again. The file names must be the ones today's Dolphin uses (`tex1_...`), made from the European disc. Packs from before
+2014, with names like `R5WEA4_...`, don't work.
 
 ## Known problems
 
@@ -100,7 +109,7 @@ PlayStation 2 version with the American disc.
 ## Source code and licence
 
 This page is for downloads and reports. The complete source code of each version is beside its download, as
-`ShatteredRecomp-0.4.0-source.zip`, under the [GPL-3.0](LICENSE), like
+`ShatteredRecomp-0.4.1-source.zip`, under the [GPL-3.0](LICENSE), like
 [WiiCompiled](https://github.com/patchzyy/Wiicompiled), which this port is built on. To build it yourself, see
 `projects\shsm\BUILD-WINDOWS.md` in that archive; you need your own disc for that too.
 
